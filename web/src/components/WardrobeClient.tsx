@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Heart, Search, SlidersHorizontal } from "lucide-react";
+import { Heart, Search, SlidersHorizontal, UploadCloud } from "lucide-react";
 import { CATEGORIES } from "@/lib/catalog";
 import { api, cn, patchJson } from "@/lib/client";
 import type { WardrobeInsights } from "@/lib/insights";
@@ -76,16 +76,32 @@ export function WardrobeClient({ initialItems, initialInsights }: Props) {
 
   if (total === 0) {
     return (
-      <EmptyState
-        title="Your wardrobe starts here"
-        action={
-          <Link href="/wardrobe/new" className={buttonClass("primary", "lg")}>
-            Add your first piece
-          </Link>
-        }
-      >
-        Upload a top, a bottom and shoes — three photos are enough for FiTLY to build your first complete outfit.
-      </EmptyState>
+      <div className="grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
+        <section className="relative min-h-[280px] overflow-hidden border border-line bg-card p-7 sm:p-9">
+          <div className="absolute right-0 top-0 h-36 w-36 rounded-full bg-accent/10 blur-3xl" aria-hidden="true" />
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">Your wardrobe</p>
+          <h2 className="relative mt-5 max-w-lg font-display text-[46px] leading-[0.94] tracking-[-0.045em] text-ink sm:text-[64px]">
+            Build your personal edit.
+          </h2>
+          <p className="relative mt-5 max-w-md text-[14px] leading-6 text-muted">
+            Upload a top, a bottom and shoes — three real pieces are enough for FiTLY to start building complete looks from what you own.
+          </p>
+          <div className="relative mt-8 flex flex-wrap gap-7 border-t border-line pt-5 text-[12px] text-muted">
+            <span><strong className="mr-2 text-[22px] font-normal text-ink">0</strong> Items</span>
+            <span><strong className="mr-2 text-[22px] font-normal text-ink">0</strong> Categories</span>
+            <span><strong className="mr-2 text-[22px] font-normal text-ink">0%</strong> Complete</span>
+          </div>
+        </section>
+        <Link
+          href="/wardrobe/new"
+          className="group flex min-h-[280px] flex-col items-center justify-center border border-dashed border-accent/70 bg-card px-7 text-center transition-colors hover:bg-paper-2"
+        >
+          <UploadCloud className="h-10 w-10 text-accent transition-transform group-hover:-translate-y-1" strokeWidth={1.4} />
+          <span className="mt-5 font-display text-[28px] leading-none text-ink">Add your clothing</span>
+          <span className="mt-3 max-w-[220px] text-[13px] leading-5 text-muted">Drop or choose photos to begin your private wardrobe.</span>
+          <span className={cn(buttonClass("primary", "sm"), "mt-6")}>Upload files <span aria-hidden="true">→</span></span>
+        </Link>
+      </div>
     );
   }
 

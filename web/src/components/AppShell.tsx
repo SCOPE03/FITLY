@@ -351,7 +351,7 @@ export function AppShell({
         <main
           id="fitly-main"
           tabIndex={-1}
-          className="min-w-0 bg-[#fafaf8] outline-none"
+          className="min-w-0 bg-paper outline-none"
         >
           <div
             className="mx-auto max-w-[1600px] px-4 pb-[calc(100px+env(safe-area-inset-bottom))] pt-7 sm:px-7 sm:pt-9 lg:px-10 lg:pb-16 xl:px-12"

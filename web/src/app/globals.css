@@ -17,7 +17,7 @@
   --color-denim: #92a9c7;
   --color-butter: #d8d8d3;
   --color-rail: #000000;
-  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
   --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -69,22 +69,22 @@
     --color-accent: #191919;
   }
   .app-shell {
-    color-scheme: light;
-    --color-paper: #f5f3ee;
-    --color-paper-2: #e9e8e1;
-    --color-card: #fffefa;
-    --color-ink: #182329;
-    --color-ink-2: #405057;
-    --color-muted: #70797c;
-    --color-line: #d5d6cf;
-    --color-line-soft: #e4e4dd;
-    --color-accent: #326b92;
-    --color-accent-dark: #234e6d;
-    --color-danger: #ae5446;
-    --color-forest: #5f7d6a;
-    --color-gold: #a47d43;
-    --color-denim: #326b92;
-    --color-butter: #d2bc8b;
+    color-scheme: dark;
+    --color-paper: #0b0d0f;
+    --color-paper-2: #15191c;
+    --color-card: #171b1e;
+    --color-ink: #f1efe9;
+    --color-ink-2: #c7c5be;
+    --color-muted: #8b8e8a;
+    --color-line: #303538;
+    --color-line-soft: #22272a;
+    --color-accent: #b82432;
+    --color-accent-dark: #8d1b26;
+    --color-danger: #e06b5f;
+    --color-forest: #91a997;
+    --color-gold: #d1aa62;
+    --color-denim: #92a9c1;
+    --color-butter: #ded4bd;
   }
   .look-workspace ::selection {
     background: #191919;
@@ -99,7 +99,7 @@
 @layer utilities {
   /* Secondary routes share the dashboard's restrained, flat workspace language. */
   .app-shell .bg-card {
-    background-color: #fffefa;
+    background-color: #171b1e;
   }
   .app-shell .shadow-soft,
   .app-shell .shadow-lg,
@@ -120,6 +120,99 @@
   .app-shell .bg-paper\/50,
   .app-shell .bg-paper\/60 {
     background-color: var(--color-paper-2) !important;
+  }
+  .app-shell .bg-\[\#fafaf8\] {
+    background-color: var(--color-paper) !important;
+  }
+  .app-shell .text-\[\#191919\] {
+    color: var(--color-ink) !important;
+  }
+  .app-shell .text-\[\#73736e\] {
+    color: var(--color-muted) !important;
+  }
+  .app-shell .border-\[\#ddddda\] {
+    border-color: var(--color-line) !important;
+  }
+  .app-shell .border-\[\#252525\] {
+    border-color: var(--color-line) !important;
+  }
+
+  @media (min-width: 1024px) {
+    .app-shell > div > header {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 40;
+      display: flex;
+      width: 224px;
+      height: 100vh;
+      flex-direction: column;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 0;
+      background: #0e1113;
+    }
+    .app-shell > div > header > div:first-child {
+      min-height: auto;
+      flex: 0 0 auto;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 22px 16px 18px;
+    }
+    .app-shell > div > header > div:first-child > a {
+      margin-bottom: 32px;
+    }
+    .app-shell > div > header nav[aria-label="Main navigation"] {
+      display: flex;
+      height: auto;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 3px;
+    }
+    .app-shell > div > header nav[aria-label="Main navigation"] a {
+      min-height: 42px;
+      justify-content: flex-start;
+      border-left: 2px solid transparent;
+      border-bottom: 0;
+      padding: 0 12px;
+      color: #a6aaa8;
+    }
+    .app-shell > div > header nav[aria-label="Main navigation"] a[aria-current="page"] {
+      border-left-color: var(--color-accent);
+      background: rgba(184, 36, 50, 0.1);
+      color: #f1efe9;
+    }
+    .app-shell > div > header > div:first-child > div:last-child {
+      margin-top: 24px;
+      margin-left: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 18px;
+    }
+    .app-shell > div > header > nav[aria-label="More wardrobe tools"] {
+      display: block;
+      flex: 1 1 auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 18px 16px;
+    }
+    .app-shell > div > header > nav[aria-label="More wardrobe tools"] > div {
+      min-height: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 3px;
+      padding: 0;
+    }
+    .app-shell > div > header > nav[aria-label="More wardrobe tools"] a {
+      min-height: 38px;
+      justify-content: flex-start;
+      padding: 0 12px;
+      color: #8b8e8a;
+    }
+    .app-shell > div > header > nav[aria-label="More wardrobe tools"] a[aria-current="page"] {
+      color: #f1efe9;
+    }
+    .app-shell > div > main {
+      min-height: 100vh;
+      margin-left: 224px;
+    }
   }
   .app-shell .border-accent {
     border-color: var(--color-accent) !important;

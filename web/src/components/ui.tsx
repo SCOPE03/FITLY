@@ -13,7 +13,7 @@ type Variant = "primary" | "secondary" | "ghost" | "accent" | "danger";
 type Size = "sm" | "md" | "lg";
 
 const VARIANTS: Record<Variant, string> = {
-  primary: "border-ink bg-ink text-paper hover:bg-ink-2 hover:border-ink-2",
+  primary: "border-accent bg-accent text-white hover:bg-accent-dark hover:border-accent-dark",
   accent:
     "border-accent bg-accent text-paper hover:bg-accent-dark hover:border-accent-dark",
   secondary:
@@ -297,7 +297,7 @@ export function PageHeader({
         {eyebrow ? (
           <SectionLabel className="mb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-accent">{eyebrow}</SectionLabel>
         ) : null}
-        <h1 className="font-sans text-[32px] font-semibold leading-[1.06] tracking-[-0.045em] text-ink text-balance sm:text-[38px] md:text-[46px]">
+        <h1 className="font-display font-normal text-[36px] leading-[0.98] tracking-[-0.04em] text-ink text-balance sm:text-[44px] md:text-[56px]">
           {title}
         </h1>
         {description ? (
