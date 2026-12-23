@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { MouseEvent, ReactNode } from "react";
 import {
   Bookmark,
+  Bell,
   CalendarDays,
   Camera,
   CircleUserRound,
@@ -15,6 +16,7 @@ import {
   LogOut,
   Menu,
   Plus,
+  Search,
   Settings,
   Shirt,
   Sparkles,
@@ -353,6 +355,49 @@ export function AppShell({
           tabIndex={-1}
           className="min-w-0 bg-paper outline-none"
         >
+          <div className="hidden h-16 items-center justify-between border-b border-line bg-[#0e1113] px-8 text-[#c7c5be] lg:flex xl:px-10">
+            <nav aria-label="Workspace sections" className="flex h-full items-stretch gap-7">
+              {PRIMARY_NAV.map((item) => {
+                const on = active(pathname, item);
+                return (
+                  <Link
+                    key={`top-${item.href}`}
+                    href={item.href}
+                    aria-current={on ? "page" : undefined}
+                    className={cn(
+                      "inline-flex items-center border-b-2 px-0 text-[12px] font-medium transition-colors",
+                      on
+                        ? "border-accent text-[#f1efe9]"
+                        : "border-transparent text-[#8b8e8a] hover:text-[#f1efe9]",
+                      FOCUS,
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+              <Link
+                href="/community"
+                className={cn(
+                  "inline-flex items-center border-b-2 border-transparent px-0 text-[12px] font-medium text-[#8b8e8a] transition-colors hover:text-[#f1efe9]",
+                  FOCUS,
+                )}
+              >
+                Community
+              </Link>
+            </nav>
+            <div className="flex items-center gap-4 text-[#9da19d]">
+              <button type="button" aria-label="Search wardrobe" className={cn("inline-flex h-9 w-9 items-center justify-center hover:text-white", FOCUS)}>
+                <Search className="h-4 w-4" strokeWidth={1.6} />
+              </button>
+              <button type="button" aria-label="Notifications" className={cn("inline-flex h-9 w-9 items-center justify-center hover:text-white", FOCUS)}>
+                <Bell className="h-4 w-4" strokeWidth={1.6} />
+              </button>
+              <Link href="/profile" aria-label="Open profile" className={cn("flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-[11px] text-[#f1efe9]", FOCUS)}>
+                {initials || "F"}
+              </Link>
+            </div>
+          </div>
           <div
             className="mx-auto max-w-[1600px] px-4 pb-[calc(100px+env(safe-area-inset-bottom))] pt-7 sm:px-7 sm:pt-9 lg:px-10 lg:pb-16 xl:px-12"
           >
