@@ -73,40 +73,52 @@ export function WardrobeClient({ initialItems, initialInsights }: Props) {
 
   const hasFilters = q.trim() !== "" || category !== "all" || favOnly;
   const total = insights.total;
+  const hero = (
+    <section className="relative min-h-[330px] overflow-hidden border border-line bg-card">
+      <img
+        src="/wardrobe-editorial.jpeg"
+        alt="Monochrome editorial portrait in tailored black clothing"
+        className="absolute inset-y-0 right-0 h-full w-[52%] object-cover object-[center_28%] opacity-80 grayscale"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0b0d0f] via-[#0b0d0f]/95 via-52% to-[#0b0d0f]/15" aria-hidden="true" />
+      <div className="relative grid min-h-[330px] items-end gap-8 p-7 sm:p-9 lg:grid-cols-[1fr_320px] lg:p-10">
+        <div className="max-w-2xl self-center">
+          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#d65a63]">Your wardrobe</p>
+          <h1 className="mt-5 max-w-xl font-display text-[52px] leading-[0.88] tracking-[-0.055em] text-[#f1efe9] sm:text-[74px]">
+            Your <span className="text-[#b82432]">Wardrobe.</span>
+          </h1>
+          <p className="mt-5 max-w-md text-[14px] leading-6 text-[#c7c5be]">A curated collection of your style, ready for the perfect outfit.</p>
+          <div className="mt-8 flex flex-wrap gap-6 border-t border-white/20 pt-5 text-[11px] text-[#a8aaa5]">
+            <span><strong className="mr-2 text-[25px] font-normal text-[#f1efe9]">{total}</strong> Items</span>
+            <span><strong className="mr-2 text-[25px] font-normal text-[#f1efe9]">{insights.byCategory.filter((c) => c.count > 0).length}</strong> Categories</span>
+            <span><strong className="mr-2 text-[25px] font-normal text-[#f1efe9]">{total > 0 ? 100 : 0}%</strong> Complete</span>
+          </div>
+        </div>
+        <Link href="/wardrobe/new" className="group flex min-h-[190px] flex-col items-center justify-center border border-dashed border-white/55 bg-[#111416]/80 px-6 text-center backdrop-blur-sm transition-colors hover:border-[#d65a63] hover:bg-[#171b1e]/90">
+          <UploadCloud className="h-9 w-9 text-[#f1efe9] transition-transform group-hover:-translate-y-1" strokeWidth={1.3} />
+          <span className="mt-4 font-display text-[25px] leading-none text-[#f1efe9]">Add your clothing</span>
+          <span className="mt-2 text-[12px] text-[#a8aaa5]">Drop or choose photos to upload</span>
+          <span className={cn(buttonClass("primary", "sm"), "mt-5")}>Upload files <span aria-hidden="true">→</span></span>
+        </Link>
+      </div>
+    </section>
+  );
 
   if (total === 0) {
     return (
-      <div className="grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
-        <section className="relative min-h-[280px] overflow-hidden border border-line bg-card p-7 sm:p-9">
-          <div className="absolute right-0 top-0 h-36 w-36 rounded-full bg-accent/10 blur-3xl" aria-hidden="true" />
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">Your wardrobe</p>
-          <h2 className="relative mt-5 max-w-lg font-display text-[46px] leading-[0.94] tracking-[-0.045em] text-ink sm:text-[64px]">
-            Build your personal edit.
-          </h2>
-          <p className="relative mt-5 max-w-md text-[14px] leading-6 text-muted">
-            Upload a top, a bottom and shoes — three real pieces are enough for FiTLY to start building complete looks from what you own.
-          </p>
-          <div className="relative mt-8 flex flex-wrap gap-7 border-t border-line pt-5 text-[12px] text-muted">
-            <span><strong className="mr-2 text-[22px] font-normal text-ink">0</strong> Items</span>
-            <span><strong className="mr-2 text-[22px] font-normal text-ink">0</strong> Categories</span>
-            <span><strong className="mr-2 text-[22px] font-normal text-ink">0%</strong> Complete</span>
-          </div>
+      <div className="space-y-6">
+        {hero}
+        <section className="border-y border-line py-7">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Your collection</p>
+          <p className="mt-3 text-[14px] text-muted">Add three real pieces to unlock outfit generation, styling suggestions, and your first complete edit.</p>
         </section>
-        <Link
-          href="/wardrobe/new"
-          className="group flex min-h-[280px] flex-col items-center justify-center border border-dashed border-accent/70 bg-card px-7 text-center transition-colors hover:bg-paper-2"
-        >
-          <UploadCloud className="h-10 w-10 text-accent transition-transform group-hover:-translate-y-1" strokeWidth={1.4} />
-          <span className="mt-5 font-display text-[28px] leading-none text-ink">Add your clothing</span>
-          <span className="mt-3 max-w-[220px] text-[13px] leading-5 text-muted">Drop or choose photos to begin your private wardrobe.</span>
-          <span className={cn(buttonClass("primary", "sm"), "mt-6")}>Upload files <span aria-hidden="true">→</span></span>
-        </Link>
       </div>
     );
   }
 
   return (
     <div className="space-y-12">
+      {hero}
       <div className="space-y-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-center">
           <div className="relative flex-1">
