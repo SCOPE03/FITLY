@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { cn } from "@/lib/client";
 
-/** The supplied FITLY wordmark, cropped for use in the interface. */
+/** Flat FITLY artwork: black ink on light surfaces, matte grey on dark surfaces. */
 export function BrandLogo({
   className,
   inverted = false,
@@ -11,14 +11,14 @@ export function BrandLogo({
 }) {
   return (
     <Image
-      src="/fitly-wordmark.webp"
+      src="/fitly-logo-flat-ui.webp"
       alt="FITLY"
-      width={1005}
-      height={275}
+      width={2325}
+      height={781}
       priority
       className={cn(
         "h-auto w-40 object-contain",
-        inverted ? "mix-blend-multiply invert" : "mix-blend-screen",
+        inverted ? "opacity-90" : "invert opacity-75",
         className,
       )}
     />
