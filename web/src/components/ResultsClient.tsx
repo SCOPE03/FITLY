@@ -137,7 +137,7 @@ export function ResultsClient() {
         </EmptyState>
       ) : data ? (
         <>
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid gap-5 lg:grid-cols-2">
             {data.outfits.map((outfit, i) => (
               <OutfitCard key={outfit.id} outfit={outfit} rank={i + 1} />
             ))}

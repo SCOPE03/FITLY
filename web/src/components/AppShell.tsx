@@ -209,7 +209,7 @@ export function AppShell({
   const secondaryActive = !PRIMARY_NAV.some((item) => active(pathname, item));
 
   return (
-    <div className="min-h-screen bg-[#111110] font-sans">
+    <div className="app-shell min-h-screen bg-paper font-sans">
       <div ref={backgroundRef}>
         <a
           href="#fitly-main"
@@ -352,7 +352,7 @@ export function AppShell({
           id="fitly-main"
           tabIndex={-1}
           className={cn(
-            "min-w-0 outline-none",
+            "min-w-0 bg-paper outline-none",
             pathname === "/dashboard" && "bg-[#fafaf8]",
           )}
         >
