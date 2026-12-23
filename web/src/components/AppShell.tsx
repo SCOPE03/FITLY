@@ -3,296 +3,89 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import {
-  Bookmark,
-  CalendarDays,
-  Camera,
-  History as HistoryIcon,
-  LayoutGrid,
-  LogOut,
-  Menu,
-  Plus,
-  Settings as SettingsIcon,
-  Shirt,
-  Sparkles,
-  UserRound,
-  Users,
-  Wand2,
-  X,
-} from "lucide-react";
+import { Archive, Bookmark, CalendarDays, Camera, ChevronRight, CircleUserRound, History, LogOut, Menu, Plus, Settings, Shirt, Sparkles, Users, Wand2, X } from "lucide-react";
 import type { User } from "@/lib/types";
 import { postJson } from "@/lib/client";
 import { buttonClass, cn } from "@/components/ui";
 
 type NavItem = { href: string; label: string; icon: typeof Shirt; match?: (p: string) => boolean };
 
-const MAIN_NAV: NavItem[] = [
-  { href: "/dashboard", label: "Today", icon: LayoutGrid },
-  {
-    href: "/wardrobe",
-    label: "Wardrobe",
-    icon: Shirt,
-    match: (p) => p === "/wardrobe" || (p.startsWith("/wardrobe/") && p !== "/wardrobe/new"),
-  },
-  { href: "/stylist", label: "Stylist", icon: Sparkles },
-  { href: "/outfits/generate", label: "Generator", icon: Wand2, match: (p) => p.startsWith("/outfits") },
-  { href: "/community", label: "Community", icon: Users },
-  { href: "/saved", label: "Saved", icon: Bookmark },
-  { href: "/calendar", label: "Calendar", icon: CalendarDays },
+const NAV: { title: string; items: NavItem[] }[] = [
+  { title: "The edit", items: [
+    { href: "/dashboard", label: "Today", icon: Archive },
+    { href: "/stylist", label: "AI Stylist", icon: Sparkles },
+    { href: "/outfits/generate", label: "Outfit Studio", icon: Wand2, match: (p) => p.startsWith("/outfits") },
+    { href: "/tryon", label: "Preview", icon: Camera },
+  ] },
+  { title: "Your archive", items: [
+    { href: "/wardrobe", label: "My Wardrobe", icon: Shirt, match: (p) => p === "/wardrobe" || (p.startsWith("/wardrobe/") && p !== "/wardrobe/new") },
+    { href: "/wardrobe/new", label: "Add Clothing", icon: Plus, match: (p) => p === "/wardrobe/new" },
+    { href: "/saved", label: "Saved Looks", icon: Bookmark },
+    { href: "/history", label: "History", icon: History },
+    { href: "/calendar", label: "Calendar", icon: CalendarDays },
+  ] },
+  { title: "Outside", items: [
+    { href: "/community", label: "Style Wall", icon: Users },
+    { href: "/profile", label: "Profile", icon: CircleUserRound },
+    { href: "/settings", label: "Settings", icon: Settings },
+  ] },
 ];
 
-const ALL_LINKS: { title: string; items: NavItem[] }[] = [
-  {
-    title: "Style",
-    items: [
-      { href: "/dashboard", label: "Today", icon: LayoutGrid },
-      { href: "/stylist", label: "AI Stylist", icon: Sparkles },
-      { href: "/outfits/generate", label: "Outfit Generator", icon: Wand2 },
-      { href: "/community", label: "Style Wall", icon: Users },
-      { href: "/tryon", label: "Virtual Try-On", icon: Camera },
-    ],
-  },
-  {
-    title: "Wardrobe",
-    items: [
-      {
-        href: "/wardrobe",
-        label: "My Wardrobe",
-        icon: Shirt,
-        match: (p) => p === "/wardrobe" || (p.startsWith("/wardrobe/") && p !== "/wardrobe/new"),
-      },
-      { href: "/wardrobe/new", label: "Add Clothing", icon: Plus, match: (p) => p === "/wardrobe/new" },
-      { href: "/saved", label: "Saved Outfits", icon: Bookmark },
-      { href: "/history", label: "Outfit History", icon: HistoryIcon },
-      { href: "/calendar", label: "Outfit Calendar", icon: CalendarDays },
-    ],
-  },
-  {
-    title: "You",
-    items: [
-      { href: "/profile", label: "Fashion Profile", icon: UserRound },
-      { href: "/settings", label: "Settings", icon: SettingsIcon },
-    ],
-  },
-];
-
-function isActive(pathname: string, item: NavItem): boolean {
-  if (item.match) return item.match(pathname);
-  return pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`));
+function active(pathname: string, item: NavItem) {
+  return item.match ? item.match(pathname) : pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`));
 }
 
 export function AppShell({ user, children }: { user: User; children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [sheetOpen, setSheetOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  useEffect(() => setMenuOpen(false), [pathname]);
 
-  useEffect(() => {
-    setMenuOpen(false);
-    setSheetOpen(false);
-  }, [pathname]);
-
-  const initials = (user.name || user.email)
-    .split(/\s+/)
-    .map((p) => p[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-
+  const initials = (user.name || user.email).split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase();
   async function logout() {
     setLoggingOut(true);
-    try {
-      await postJson("/api/auth/logout", {});
-    } catch {
-      // The session cookie is cleared by the server; continue to the landing page.
-    }
-    router.push("/");
-    router.refresh();
+    try { await postJson("/api/auth/logout", {}); } catch {}
+    router.push("/"); router.refresh();
   }
-
-  const bottomTabs: NavItem[] = MAIN_NAV.filter((item) => ["/dashboard", "/wardrobe", "/stylist", "/community"].includes(item.href));
+  const mobileNav = NAV.flatMap((g) => g.items).filter((i) => ["/dashboard", "/wardrobe", "/stylist", "/community"].includes(i.href));
 
   return (
-    <div className="min-h-screen">
-      <header className="sticky top-0 z-40 border-b border-white/70 bg-paper/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <Link href="/dashboard" className="flex shrink-0 items-center" aria-label="FiTLY home">
-            <span className="font-display text-[28px] leading-none tracking-[-0.01em] text-ink">FiTLY</span>
+    <div className="min-h-screen lg:grid lg:grid-cols-[242px_1fr]">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[242px] border-r border-line bg-ink text-paper lg:flex lg:flex-col">
+        <div className="flex h-full flex-col px-5 py-7">
+          <Link href="/dashboard" className="flex items-end justify-between border-b border-white/15 pb-7" aria-label="FiTLY home">
+            <span className="font-display text-[34px] leading-none tracking-[-.03em]">FiTLY</span>
+            <span className="font-mono text-[9px] uppercase tracking-[.25em] text-paper/45">01 / 26</span>
           </Link>
-
-          <nav className="hidden items-center gap-0.5 rounded-full border border-white/80 bg-card/70 p-1 shadow-[0_10px_26px_-18px_rgba(29,29,43,0.4)] backdrop-blur lg:flex" aria-label="Main">
-            {MAIN_NAV.map((item) => {
-              const active = isActive(pathname, item);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors",
-                    active ? "bg-ink text-white shadow-[0_8px_18px_-10px_rgba(29,29,43,0.6)]" : "text-ink/60 hover:text-ink",
-                  )}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <Link href="/wardrobe/new" className={buttonClass("primary", "sm", "hidden sm:inline-flex")}>
-              <Plus className="h-3.5 w-3.5" />
-              Add clothing
-            </Link>
-            <button
-              type="button"
-              onClick={() => setMenuOpen((v) => !v)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white bg-card text-[12px] font-bold text-ink shadow-[0_8px_18px_-12px_rgba(29,29,43,0.4)] transition-colors hover:border-accent/40"
-              aria-label="Account menu"
-              aria-expanded={menuOpen}
-            >
-              {initials || "F"}
-            </button>
+          <div className="mt-9 flex-1 space-y-8 overflow-y-auto">
+            {NAV.map((group) => <div key={group.title}>
+              <p className="mb-2 px-3 text-[9px] font-semibold uppercase tracking-[.2em] text-paper/40">{group.title}</p>
+              <nav className="space-y-0.5" aria-label={group.title}>
+                {group.items.map((item) => { const on = active(pathname, item); const Icon = item.icon; return <Link key={item.href} href={item.href} aria-current={on ? "page" : undefined} className={cn("group flex items-center gap-3 border-l px-3 py-2.5 text-[12.5px] transition-colors", on ? "border-accent bg-white/[.08] text-white" : "border-transparent text-paper/58 hover:border-paper/30 hover:text-paper")}><Icon className={cn("h-4 w-4", on ? "text-accent" : "text-paper/45")} strokeWidth={1.7} /><span className="flex-1">{item.label}</span>{on ? <ChevronRight className="h-3 w-3 text-paper/35" /> : null}</Link>; })}
+              </nav>
+            </div>)}
+          </div>
+          <div className="border-t border-white/15 pt-5">
+            <div className="flex items-center gap-3 px-2">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 font-mono text-[11px] text-paper">{initials || "F"}</span>
+              <div className="min-w-0"><p className="truncate text-[12px] font-semibold">{user.name || "Your profile"}</p><p className="truncate text-[10px] text-paper/45">{user.email}</p></div>
+              <button type="button" onClick={logout} disabled={loggingOut} className="ml-auto text-paper/45 transition-colors hover:text-accent disabled:opacity-50" aria-label="Sign out"><LogOut className="h-4 w-4" /></button>
+            </div>
           </div>
         </div>
+      </aside>
 
-        {menuOpen ? (
-          <>
-            <button type="button" className="fixed inset-0 z-40 cursor-default" aria-label="Close account menu" onClick={() => setMenuOpen(false)} />
-            <div className="absolute right-3 top-[60px] z-50 w-[270px] overflow-hidden rounded-[24px] border border-white bg-card p-2 shadow-[0_26px_60px_-24px_rgba(29,29,43,0.45)] sm:right-6">
-              <div className="border-b border-line-soft px-3.5 pb-3 pt-2.5">
-                <p className="truncate text-sm font-semibold">{user.name || "You"}</p>
-                <p className="truncate text-[12px] text-muted">{user.email}</p>
-              </div>
-              <div className="py-1.5">
-                {[
-                  { href: "/wardrobe/new", label: "Add clothing", icon: Plus },
-                  { href: "/community", label: "Style Wall", icon: Users },
-                  { href: "/tryon", label: "Virtual try-on", icon: Camera },
-                  { href: "/history", label: "Outfit history", icon: HistoryIcon },
-                  { href: "/profile", label: "Fashion profile", icon: UserRound },
-                  { href: "/settings", label: "Settings", icon: SettingsIcon },
-                ].map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-2.5 rounded-full px-3.5 py-2 text-[13px] font-medium text-ink/75 transition-colors hover:bg-paper hover:text-ink"
-                  >
-                    <item.icon className="h-4 w-4" strokeWidth={1.8} />
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={logout}
-                disabled={loggingOut}
-                className="flex w-full items-center gap-2.5 rounded-full px-3.5 py-2 text-left text-[13px] font-semibold text-danger transition-colors hover:bg-danger/5 disabled:opacity-50"
-              >
-                <LogOut className="h-4 w-4" strokeWidth={1.8} />
-                {loggingOut ? "Signing out…" : "Sign out"}
-              </button>
-            </div>
-          </>
-        ) : null}
-      </header>
+      <div className="min-w-0 lg:col-start-2">
+        <header className="sticky top-0 z-30 border-b border-line/80 bg-paper/90 backdrop-blur-xl lg:hidden">
+          <div className="flex h-[66px] items-center justify-between px-4 sm:px-6"><Link href="/dashboard" className="font-display text-[30px] leading-none">FiTLY</Link><div className="flex items-center gap-2"><Link href="/wardrobe/new" className={buttonClass("primary", "sm", "h-9 px-3 text-[11px]")}><Plus className="h-3.5 w-3.5" /> Add</Link><button type="button" onClick={() => setMenuOpen(true)} className="inline-flex h-9 w-9 items-center justify-center border border-ink/20 bg-card" aria-label="Open navigation"><Menu className="h-4 w-4" /></button></div></div>
+        </header>
+        <main><div className="mx-auto max-w-[1380px] px-4 pb-28 pt-7 sm:px-7 md:pt-10 lg:px-12 lg:pb-16">{children}</div></main>
+      </div>
 
-      <main>
-        <div className="mx-auto max-w-[1240px] px-4 pb-32 pt-7 sm:px-6 md:pt-10 lg:px-8 lg:pb-20">{children}</div>
-      </main>
+      <nav className="fixed inset-x-0 bottom-0 z-30 flex justify-center border-t border-line bg-paper/95 px-2 py-2 backdrop-blur lg:hidden" aria-label="Quick navigation"><div className="flex w-full max-w-md items-center justify-around">{mobileNav.map((item) => { const on = active(pathname, item); const Icon = item.icon; return <Link key={item.href} href={item.href} className={cn("flex min-w-[62px] flex-col items-center gap-1 py-1 text-[9px] uppercase tracking-[.08em]", on ? "text-accent" : "text-muted")}><Icon className="h-[18px] w-[18px]" strokeWidth={on ? 2 : 1.6} />{item.label}</Link>; })}<button type="button" onClick={() => setMenuOpen(true)} className="flex min-w-[62px] flex-col items-center gap-1 py-1 text-[9px] uppercase tracking-[.08em] text-muted"><Menu className="h-[18px] w-[18px]" />More</button></div></nav>
 
-      {/* Floating mobile dock */}
-      <nav className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-4 lg:hidden" aria-label="Main">
-        <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/80 bg-card/90 p-1.5 shadow-[0_18px_44px_-16px_rgba(29,29,43,0.45)] backdrop-blur-xl">
-          {bottomTabs.map((item) => {
-            const active = isActive(pathname, item);
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                aria-label={item.label}
-                className={cn(
-                  "inline-flex h-11 items-center justify-center rounded-full text-[12.5px] font-semibold transition-colors",
-                  active ? "gap-1.5 bg-ink px-4 text-white" : "w-11 text-ink/55 hover:bg-paper hover:text-ink",
-                )}
-              >
-                <Icon className="h-[18px] w-[18px]" strokeWidth={active ? 2.1 : 1.8} />
-                {active ? item.label : null}
-              </Link>
-            );
-          })}
-          <button
-            type="button"
-            onClick={() => setSheetOpen(true)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink/55 transition-colors hover:bg-paper hover:text-ink"
-            aria-label="Open all pages"
-          >
-            <Menu className="h-[18px] w-[18px]" strokeWidth={1.8} />
-          </button>
-        </div>
-      </nav>
-
-      {sheetOpen ? (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <button type="button" className="absolute inset-0 bg-ink/40 backdrop-blur-[2px]" aria-label="Close menu" onClick={() => setSheetOpen(false)} />
-          <div className="absolute inset-x-0 bottom-0 max-h-[82vh] overflow-y-auto rounded-t-[32px] border-t border-white bg-card px-5 pb-8 pt-5 shadow-[0_-20px_60px_-20px_rgba(29,29,43,0.4)]">
-            <div className="mb-4 flex items-center justify-between">
-              <span className="font-display text-[26px] leading-none">FiTLY</span>
-              <button
-                type="button"
-                onClick={() => setSheetOpen(false)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 bg-card"
-                aria-label="Close menu"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <Link href="/wardrobe/new" className={buttonClass("primary", "md", "w-full")}>
-              <Plus className="h-4 w-4" />
-              Add clothing
-            </Link>
-            {ALL_LINKS.map((group) => (
-              <div key={group.title} className="mt-5">
-                <p className="mb-2 px-1 text-[11.5px] font-semibold text-muted">{group.title}</p>
-                <ul className="grid grid-cols-2 gap-1.5">
-                  {group.items.map((item) => {
-                    const active = isActive(pathname, item);
-                    const Icon = item.icon;
-                    return (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          onClick={() => setSheetOpen(false)}
-                          className={cn(
-                            "flex items-center gap-2.5 rounded-2xl px-3 py-2.5 text-[13px] font-medium",
-                            active ? "bg-ink text-white" : "bg-paper text-ink",
-                          )}
-                        >
-                          <Icon className="h-4 w-4 shrink-0" strokeWidth={1.8} />
-                          {item.label}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
-            <button
-              type="button"
-              onClick={logout}
-              disabled={loggingOut}
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-danger/30 px-4 py-2.5 text-[13px] font-semibold text-danger disabled:opacity-50"
-            >
-              <LogOut className="h-4 w-4" />
-              {loggingOut ? "Signing out…" : "Sign out"}
-            </button>
-          </div>
-        </div>
-      ) : null}
+      {menuOpen ? <div className="fixed inset-0 z-50 lg:hidden"><button type="button" className="absolute inset-0 bg-ink/50" aria-label="Close navigation" onClick={() => setMenuOpen(false)} /><div className="absolute inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto border-t border-line bg-card px-5 pb-8 pt-5 shadow-[0_-25px_70px_-30px_rgba(24,23,22,.6)]"><div className="mb-6 flex items-center justify-between"><span className="font-display text-[29px]">FiTLY</span><button type="button" onClick={() => setMenuOpen(false)} className="inline-flex h-9 w-9 items-center justify-center border border-ink/20" aria-label="Close navigation"><X className="h-4 w-4" /></button></div>{NAV.map((group) => <div key={group.title} className="mb-6"><p className="mb-2 text-[9px] font-semibold uppercase tracking-[.2em] text-muted">{group.title}</p><div className="grid grid-cols-2 gap-px border border-line bg-line">{group.items.map((item) => { const on = active(pathname, item); const Icon = item.icon; return <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)} className={cn("flex items-center gap-2 bg-card px-3 py-3 text-[12px]", on ? "text-accent" : "text-ink")}><Icon className="h-4 w-4" strokeWidth={1.7} />{item.label}</Link>; })}</div></div>)}<button type="button" onClick={logout} disabled={loggingOut} className="flex w-full items-center justify-center gap-2 border border-accent/30 px-4 py-3 text-[12px] font-semibold uppercase tracking-[.12em] text-accent disabled:opacity-50"><LogOut className="h-4 w-4" />{loggingOut ? "Signing out" : "Sign out"}</button></div></div> : null}
     </div>
   );
 }

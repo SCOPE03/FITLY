@@ -9,7 +9,7 @@ import { Hanger } from "@/components/ui";
 
 export function sourceBadge(item: Pick<ClothingItem, "analysis_source" | "analysis_provider">) {
   const base =
-    "inline-flex items-center gap-1 rounded-full bg-card/90 px-2.5 py-1 text-[10px] font-semibold text-ink/70 shadow-[0_6px_16px_-12px_rgba(29,29,43,0.35)] backdrop-blur";
+    "inline-flex items-center gap-1 border border-ink/15 bg-card/90 px-2 py-1 text-[9px] font-semibold uppercase tracking-[.1em] text-ink/70 backdrop-blur";
   switch (item.analysis_source) {
     case "ai":
       return <span className={base}>AI · {item.analysis_provider || "vision"}</span>;
@@ -34,8 +34,8 @@ export function ItemCard({
   return (
     <article className={cn("group relative", className)}>
       <Link href={`/wardrobe/${item.id}`} className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-        <div className="shadow-soft rounded-[24px] border border-white/70 bg-card p-2 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_22px_46px_-20px_rgba(36,36,74,0.4)]">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-paper">
+        <div className="shadow-soft border border-line bg-card p-1.5 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_22px_46px_-20px_rgba(24,23,22,0.4)]">
+          <div className="relative aspect-[4/5] overflow-hidden bg-paper">
             {item.has_image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -52,7 +52,7 @@ export function ItemCard({
             )}
             <div className="absolute left-2.5 top-2.5">{sourceBadge(item)}</div>
             {item.favorite ? (
-              <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-full bg-ink/90 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur">
+              <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 border border-white/20 bg-ink/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[.08em] text-white backdrop-blur">
                 <Heart className="h-2.5 w-2.5 fill-current" /> Saved
               </span>
             ) : null}
@@ -76,7 +76,7 @@ export function ItemCard({
           type="button"
           onClick={() => onFavorite(item)}
           className={cn(
-            "absolute right-3.5 top-3.5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors",
+            "absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center border transition-colors",
             item.favorite
               ? "border-ink bg-ink text-white shadow-[0_8px_18px_-12px_rgba(29,29,43,0.6)]"
               : "border-white bg-card/90 text-ink/60 shadow-[0_8px_18px_-12px_rgba(29,29,43,0.3)] hover:border-ink/20 hover:text-ink",

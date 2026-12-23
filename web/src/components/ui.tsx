@@ -7,9 +7,9 @@ type Variant = "primary" | "secondary" | "ghost" | "accent" | "danger";
 type Size = "sm" | "md" | "lg";
 
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-ink text-white shadow-[0_10px_22px_-12px_rgba(29,29,43,0.6)] hover:bg-ink-2 active:scale-[0.98]",
-  accent: "bg-accent text-white shadow-[0_10px_22px_-12px_rgba(42,82,214,0.6)] hover:bg-accent-dark active:scale-[0.98]",
-  secondary: "border border-ink/10 bg-card text-ink shadow-[0_8px_20px_-14px_rgba(29,29,43,0.35)] hover:border-ink/25",
+  primary: "bg-ink text-white shadow-[0_10px_22px_-14px_rgba(24,23,22,0.7)] hover:bg-ink-2 active:scale-[0.98]",
+  accent: "bg-accent text-white shadow-[0_10px_22px_-14px_rgba(181,59,47,0.7)] hover:bg-accent-dark active:scale-[0.98]",
+  secondary: "border border-ink/20 bg-card text-ink shadow-[0_8px_20px_-14px_rgba(24,23,22,0.35)] hover:border-ink/45",
   ghost: "text-ink hover:bg-ink/[0.05]",
   danger: "border border-danger/30 bg-card text-danger hover:border-danger hover:bg-danger hover:text-white",
 };
@@ -22,7 +22,7 @@ const SIZES: Record<Size, string> = {
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", className?: string): string {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-full font-sans font-semibold transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+    "inline-flex items-center justify-center gap-2 border font-sans font-semibold transition-[background-color,border-color,color,transform] duration-150 disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
     VARIANTS[variant],
     SIZES[size],
     className,
@@ -66,7 +66,7 @@ export function Hanger({ className }: { className?: string }) {
 }
 
 const FIELD_BASE =
-  "w-full rounded-2xl border border-transparent bg-[#f5f5fb] px-4 text-[14px] text-ink placeholder:text-muted/60 transition focus:border-accent/40 focus:bg-card focus:outline-none focus:ring-4 focus:ring-accent/10 disabled:opacity-60";
+  "w-full rounded-none border border-line bg-card px-4 text-[14px] text-ink placeholder:text-muted/60 transition focus:border-accent focus:bg-card focus:outline-none focus:ring-4 focus:ring-accent/10 disabled:opacity-60";
 
 export function Input({ className, ...rest }: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cn(FIELD_BASE, "h-12", className)} {...rest} />;
@@ -116,7 +116,7 @@ export function SectionLabel({ children, className }: { children: ReactNode; cla
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-white/70 bg-card/80 px-3.5 py-1.5 text-[11.5px] font-semibold text-ink/70 shadow-[0_8px_20px_-14px_rgba(29,29,43,0.35)] backdrop-blur",
+        "inline-flex items-center gap-2 border border-ink/20 bg-transparent px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[.16em] text-ink/65",
         className,
       )}
     >
@@ -175,7 +175,7 @@ export function Notice({
     error: "border-danger/25 bg-[#fdf1f0] text-ink",
     success: "border-forest/25 bg-[#eefaf3] text-ink",
   }[tone];
-  return <div className={cn("rounded-2xl border px-4 py-3.5 text-[13px] leading-relaxed", styles, className)}>{children}</div>;
+  return <div className={cn("border px-4 py-3.5 text-[13px] leading-relaxed", styles, className)}>{children}</div>;
 }
 
 export function PageHeader({
@@ -190,7 +190,7 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <header className="mb-9 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+    <header className="mb-9 flex flex-col gap-6 border-b border-line pb-7 md:flex-row md:items-end md:justify-between">
       <div className="max-w-2xl">
         {eyebrow ? <SectionLabel className="mb-4">{eyebrow}</SectionLabel> : null}
         <h1 className="font-display text-[2.15rem] leading-[1.04] tracking-[-0.01em] text-balance sm:text-[2.6rem] md:text-[3rem]">{title}</h1>
