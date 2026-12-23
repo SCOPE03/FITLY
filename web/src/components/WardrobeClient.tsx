@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Heart, Search, SlidersHorizontal, UploadCloud } from "lucide-react";
 import { CATEGORIES } from "@/lib/catalog";
@@ -75,9 +76,11 @@ export function WardrobeClient({ initialItems, initialInsights }: Props) {
   const total = insights.total;
   const hero = (
     <section className="relative min-h-[330px] overflow-hidden border border-line bg-card">
-      <img
-        src="/wardrobe-editorial.jpeg"
+      <Image
+        src="/fitly-model-reference.png"
         alt="Monochrome editorial portrait in tailored black clothing"
+        fill
+        sizes="(min-width: 1024px) 52vw, 100vw"
         className="absolute inset-y-0 right-0 h-full w-[52%] object-cover object-[center_28%] opacity-80 grayscale"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-[#0b0d0f] via-[#0b0d0f]/95 via-52% to-[#0b0d0f]/15" aria-hidden="true" />
