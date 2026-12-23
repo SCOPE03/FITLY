@@ -291,8 +291,9 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <header className="mb-9 flex flex-col gap-6 border-b border-line pb-8 md:flex-row md:items-end md:justify-between">
-      <div className="max-w-2xl">
+    <header className="relative mb-9 flex flex-col gap-6 border-b border-line pb-8 pt-2 md:flex-row md:items-end md:justify-between">
+      <span className="absolute bottom-0 left-0 h-px w-20 bg-accent" aria-hidden="true" />
+      <div className="max-w-2xl border-l-2 border-accent/70 pl-5">
         {eyebrow ? (
           <SectionLabel className="mb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-accent">{eyebrow}</SectionLabel>
         ) : null}

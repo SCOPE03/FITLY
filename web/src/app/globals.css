@@ -70,21 +70,21 @@
   }
   .app-shell {
     color-scheme: light;
-    --color-paper: #fafaf8;
-    --color-paper-2: #f0f1ee;
-    --color-card: #ffffff;
-    --color-ink: #171a1c;
-    --color-ink-2: #41484d;
-    --color-muted: #6d7478;
-    --color-line: #d9dddc;
-    --color-line-soft: #e7eae8;
-    --color-accent: #2f6d9f;
-    --color-accent-dark: #245575;
-    --color-danger: #a8443d;
-    --color-forest: #587b68;
-    --color-gold: #a77636;
-    --color-denim: #2d5f87;
-    --color-butter: #cdbb96;
+    --color-paper: #f5f3ee;
+    --color-paper-2: #e9e8e1;
+    --color-card: #fffefa;
+    --color-ink: #182329;
+    --color-ink-2: #405057;
+    --color-muted: #70797c;
+    --color-line: #d5d6cf;
+    --color-line-soft: #e4e4dd;
+    --color-accent: #326b92;
+    --color-accent-dark: #234e6d;
+    --color-danger: #ae5446;
+    --color-forest: #5f7d6a;
+    --color-gold: #a47d43;
+    --color-denim: #326b92;
+    --color-butter: #d2bc8b;
   }
   .look-workspace ::selection {
     background: #191919;
@@ -99,7 +99,7 @@
 @layer utilities {
   /* Secondary routes share the dashboard's restrained, flat workspace language. */
   .app-shell .bg-card {
-    background-color: #ffffff;
+    background-color: #fffefa;
   }
   .app-shell .shadow-soft,
   .app-shell .shadow-lg,
@@ -120,6 +120,12 @@
   .app-shell .bg-paper\/50,
   .app-shell .bg-paper\/60 {
     background-color: var(--color-paper-2) !important;
+  }
+  .app-shell .border-accent {
+    border-color: var(--color-accent) !important;
+  }
+  .app-shell .text-accent {
+    color: var(--color-accent) !important;
   }
 
   .no-scrollbar::-webkit-scrollbar {

@@ -219,7 +219,7 @@ export function AppShell({
         >
           Skip to content
         </a>
-        <header className="sticky top-0 z-30 border-b border-white/15 bg-[#111110] text-[#f5f3ef]">
+        <header className="sticky top-0 z-30 border-b border-[#6f8792]/40 bg-[#182329] text-[#f2f1eb]">
           <div className="mx-auto flex min-h-[76px] max-w-[1600px] items-center gap-5 px-4 sm:px-7 lg:gap-7 lg:px-10 xl:px-12">
             <Link
               href="/dashboard"
@@ -312,7 +312,7 @@ export function AppShell({
             aria-label="More wardrobe tools"
             className="hidden border-t border-white/10 lg:block"
           >
-            <div className="mx-auto flex min-h-11 max-w-[1600px] items-center gap-6 px-10 xl:px-12">
+            <div className="mx-auto flex min-h-11 max-w-[1600px] items-center gap-6 border-t border-white/10 px-10 xl:px-12">
               {SECONDARY_NAV.map((item) => {
                 const on = active(pathname, item);
                 return (
