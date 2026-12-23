@@ -1,0 +1,17 @@
+{
+  "name": "FiTLY — Your wardrobe, styled for today",
+  "short_name": "FiTLY",
+  "description": "Upload the clothes you own, let AI read each piece, and get complete outfits made only from your wardrobe.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eeedf8",
+  "theme_color": "#eeedf8",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

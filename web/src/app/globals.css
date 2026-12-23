@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  /* FiTLY look: soft lavender studio, white rounded cards, charcoal pills, serif titles. */
+  --color-paper: #eeedf8;
+  --color-paper-2: #e3e2f3;
+  --color-card: #ffffff;
+  --color-ink: #1d1d2b;
+  --color-ink-2: #2e2e42;
+  --color-muted: #74748b;
+  --color-line: #e2e1ef;
+  --color-line-soft: #eeedf6;
+  --color-accent: #2a52d6;
+  --color-accent-dark: #1e3fb0;
+  --color-danger: #c33a32;
+  --color-forest: #1f9d63;
+  --color-gold: #b7791f;
+  --color-denim: #2a52d6;
+  --color-butter: #f0effa;
+  --color-rail: #1d1d2b;
+
+  --font-display: var(--font-serif-display), "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(1100px 560px at 88% -8%, rgba(255, 255, 255, 0.95) 0%, transparent 62%),
+      radial-gradient(900px 620px at -12% 18%, rgba(213, 211, 245, 0.9) 0%, transparent 58%);
+    background-attachment: fixed;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: rgba(42, 82, 214, 0.16);
+  }
+  input,
+  textarea,
+  select,
+  button {
+    font-family: inherit;
+  }
+  input[type="range"] {
+    accent-color: var(--color-accent);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* DM Serif Display has one weight. Keep it clean, never synthesised bold. */
+  .font-display {
+    font-weight: 400 !important;
+  }
+  .shadow-soft {
+    box-shadow: 0 18px 40px -24px rgba(36, 36, 74, 0.32);
+  }
+  /* Hover effects */
+  .hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 50px -24px rgba(36, 36, 74, 0.4);
+  }
+  .hover-grow {
+    transition: transform 0.2s ease;
+  }
+  .hover-grow:hover {
+    transform: scale(1.05);
+  }
+  .hover-glow {
+    transition: box-shadow 0.3s ease;
+  }
+  .hover-glow:hover {
+    box-shadow: 0 0 20px rgba(42, 82, 214, 0.25);
+  }
+  /* Scroll reveal animation */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .scroll-reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* Button press animation */
+  .btn-press:active {
+    transform: scale(0.97);
+  }
+  /* Card hover shadow */
+  .card-hover {
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 24px 50px -24px rgba(36, 36, 74, 0.4);
+  }
+  /* Fade in animation */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease forwards;
+  }
+  /* Pulse animation */
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+  .animate-pulse-soft {
+    animation: pulse 2s ease-in-out infinite;
+  }
+  /* Slide in from left */
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .animate-slide-in-left {
+    animation: slideInLeft 0.5s ease forwards;
+  }
+  /* Slide in from right */
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .animate-slide-in-right {
+    animation: slideInRight 0.5s ease forwards;
+  }
+  /* Scale up */
+  @keyframes scaleUp {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .animate-scale-up {
+    animation: scaleUp 0.4s ease forwards;
+  }
+  /* Landing page: garment rail marquee */
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .animate-marquee {
+    animation: marquee var(--marquee-duration, 44s) linear infinite;
+    will-change: transform;
+  }
+  .marquee:hover .animate-marquee {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee {
+      animation: none;
+    }
+  }
+}
