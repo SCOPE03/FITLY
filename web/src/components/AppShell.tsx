@@ -351,17 +351,10 @@ export function AppShell({
         <main
           id="fitly-main"
           tabIndex={-1}
-          className={cn(
-            "min-w-0 bg-paper outline-none",
-            pathname === "/dashboard" && "bg-[#fafaf8]",
-          )}
+          className="min-w-0 bg-[#fafaf8] outline-none"
         >
           <div
-            className={
-              pathname === "/dashboard"
-                ? "mx-auto max-w-[1600px] pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-0"
-                : "mx-auto max-w-[1600px] px-4 pb-[calc(100px+env(safe-area-inset-bottom))] pt-6 sm:px-7 sm:pt-8 lg:px-10 lg:pb-14 xl:px-12"
-            }
+            className="mx-auto max-w-[1600px] px-4 pb-[calc(100px+env(safe-area-inset-bottom))] pt-7 sm:px-7 sm:pt-9 lg:px-10 lg:pb-16 xl:px-12"
           >
             {children}
           </div>

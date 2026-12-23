@@ -291,16 +291,16 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <header className="mb-7 flex flex-col gap-5 border-b border-line pb-6 md:flex-row md:items-end md:justify-between">
+    <header className="mb-9 flex flex-col gap-6 border-b border-line pb-8 md:flex-row md:items-end md:justify-between">
       <div className="max-w-2xl">
         {eyebrow ? (
-          <SectionLabel className="mb-3">{eyebrow}</SectionLabel>
+          <SectionLabel className="mb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-accent">{eyebrow}</SectionLabel>
         ) : null}
-        <h1 className="font-sans text-[28px] font-semibold leading-[1.15] tracking-[-0.025em] text-ink text-balance sm:text-[32px] md:text-[36px]">
+        <h1 className="font-sans text-[32px] font-semibold leading-[1.06] tracking-[-0.045em] text-ink text-balance sm:text-[38px] md:text-[46px]">
           {title}
         </h1>
         {description ? (
-          <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-muted">
+          <p className="mt-4 max-w-xl text-[14px] leading-6 text-muted">
             {description}
           </p>
         ) : null}
